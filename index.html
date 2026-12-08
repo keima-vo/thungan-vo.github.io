@@ -19,6 +19,40 @@
 .hero h1{line-height:1.19;letter-spacing:-.035em}
 .project-meta h3{line-height:1.45}
 .record-label{line-height:1.25}
+
+/* Làm rõ khả năng tương tác của thẻ dự án */
+
+.project {
+  cursor: pointer;
+}
+
+.project p::after {
+  content: "Khám phá dự án ↗";
+  display: block;
+  width: fit-content;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--olive);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.project:hover p::after,
+.project:focus-visible p::after {
+  transform: translateX(5px);
+}
+
+.project:hover .thumb,
+.project:focus-visible .thumb {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project p::after {
+    transition: none;
+  }
+}
 </style>
 </head>
 <body><a class="skip" href="#main">Bỏ qua menu</a>
